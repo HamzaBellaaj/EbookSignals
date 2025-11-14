@@ -1,12 +1,11 @@
-import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
-import { provideServerRendering, withRoutes } from '@angular/ssr';
-import { appConfig } from './app.config';
-import { serverRoutes } from './app.routes.server';
+import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import { provideRouter } from '@angular/router';
 
-const serverConfig: ApplicationConfig = {
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
   providers: [
-    provideServerRendering(withRoutes(serverRoutes))
+    provideZonelessChangeDetection(),
+    provideRouter(routes)
   ]
 };
-
-export const config = mergeApplicationConfig(appConfig, serverConfig);

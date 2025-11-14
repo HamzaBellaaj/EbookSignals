@@ -1,8 +1,11 @@
-import { RenderMode, ServerRoute } from '@angular/ssr';
+import { Routes } from '@angular/router';
+import { Home } from './home/home';
 
-export const serverRoutes: ServerRoute[] = [
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender
-  }
+export const routes: Routes = [
+    {path:"",component: Home},
+    {
+        path:"ebooks",
+        loadChildren:() =>import("./ebooks/ebooks-module").then(m=>m.EbooksModule)
+    }
+    
 ];

@@ -1,0 +1,32 @@
+<h2>Liste des livres</h2>
+<button class="btn btn-primary" [routerLink]="['/ebooks', 'add']">Ajouter Livre</button>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Titre</th>
+      <th scope="col">Auteur</th>
+      <th scope="col">Prix</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(ebook of ebooks() ; track ebook.id){
+      <tr>    
+        <th scope="row">{{ebook.id}}</th>
+        <td>{{ebook.title}}</td>
+        <td>{{ebook.author}}</td>
+        <td>{{ebook.price | currency}}</td>
+        <td>
+          <button class="btn btn-sm btn-success" [routerLink]="['/ebooks', 'edit', ebook.id]">Editer</button> &nbsp;
+          <button class="btn btn-sm btn-danger" (click)="deleteEbook(ebook.id)">Supprimer</button>
+        </td>
+      </tr>
+    }
+    @empty {
+      <tr>
+        <td colspan="5" class="text-center">Aucun livre disponible</td>
+      </tr>
+    }
+  </tbody>
+</table>
